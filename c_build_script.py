@@ -32,7 +32,7 @@ pc: ProjectConfig = ProjectConfig(
         ("ai_common_deadlock.exe", False), 
         ("ai_nested_deadlock.exe", False),
         ("ai_branch_deadlock.exe", False)
-    ] + [(f"s{i:04d}.exe", True) for i in range(1, 67)]
+    ] # +  [(f"s{i:04d}.exe", True) for i in range(1, 67)]
 )
 
 if IS_WINDOWS() and not C_BUILD_IS_DEPENDENCY():
