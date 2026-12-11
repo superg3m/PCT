@@ -9,3 +9,5 @@ c_build/
 *.a
 *.pdb
 .DS_Store
+/Test/s***
+/Test/*.h
