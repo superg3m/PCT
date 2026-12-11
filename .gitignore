@@ -8,3 +8,4 @@ c_build/
 *.o
 *.a
 *.pdb
+.DS_Store

@@ -1,1 +1,0 @@
-Can probably remove init and shutdown, still need mark_thread_done()

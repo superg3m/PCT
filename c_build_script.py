@@ -30,8 +30,9 @@ pc: ProjectConfig = ProjectConfig(
         ("print_thread.exe", True), 
         ("prog4.exe 8 15 12", True), 
         ("ai_common_deadlock.exe", False), 
-        ("ai_nested_deadlock.exe", False)
-    ]
+        ("ai_nested_deadlock.exe", False),
+        ("ai_branch_deadlock.exe", False)
+    ] + [(f"s{i:04d}.exe", True) for i in range(1, 67)]
 )
 
 if IS_WINDOWS() and not C_BUILD_IS_DEPENDENCY():
@@ -52,7 +53,9 @@ else:
         #"int-to-void-pointer-cast", "void-pointer-to-int-cast",
         "reserved-user-defined-literal", 
         "unused-command-line-argument",
-        "unused-but-set-variable"
+        "unused-but-set-variable",
+        "vla-cxx-extension",
+        "writable-strings"
     ]
 
 build_postfix = f"build_{cc.compiler_name}/{C_BUILD_BUILD_TYPE()}"
@@ -72,7 +75,7 @@ procedures: Dict[str, ProcedureConfig] = {
         output_name="PCT.lib",
         source_files=["../../Source/*.cpp"],
         additional_libs=[],
-        compiler_inject_into_args=inject
+        compiler_inject_into_args=inject,
     )
 }
 
@@ -82,7 +85,9 @@ for folder in directory.iterdir():
         procedures[folder.name] = ProcedureConfig(
             build_directory=f"./Test/{folder.name}/{build_postfix}",
             output_name=f"{folder.name}.exe".lower(),
-            source_files=["../../*.c"],
+            source_files=["../../*.c", "../../*.cpp"],
+            include_paths=["../../.."],
+            compile_time_defines=["PTHREAD"],
             additional_libs=executable_procedure_libs,
             compiler_inject_into_args=inject
         )
